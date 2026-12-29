@@ -75,13 +75,44 @@
       </div>
     </section>
 
-    <section class="sec sec-join">
+    <section id="join" class="sec sec-join">
       <div class="dot node" aria-hidden="true"></div>
-      <p class="join-lead">Rather fix your screen than live with it? Come&nbsp;help.</p>
-      <div class="join-row">
-        <code><span class="p">$</span> git clone github.com/OpenMIB/OpenMIB</code>
-        <a class="btn" href="https://github.com/OpenMIB/OpenMIB">Open on GitHub &#8594;</a>
-      </div>
+      <p class="join-lead">Rather fix your screen than live with it? The repo is private while we get it ready. Tell us what you're after and we'll be in&nbsp;touch.</p>
+      <!-- /api/signup is routed by CloudFront to the openmib-signup Lambda (backend/signup.py), which redirects to thanks.html. -->
+      <form class="signup" action="/api/signup" method="post" accept-charset="utf-8">
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+
+        <label class="fld">
+          <span class="k">EMAIL</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+
+        <label class="fld">
+          <span class="k">CAR / HEAD UNIT <i>optional</i></span>
+          <input type="text" name="vehicle" maxlength="120" placeholder="2022 Golf GTI, MIB3 OI">
+        </label>
+
+        <fieldset class="fld">
+          <legend class="k">I WANT TO</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="interest" value="follow"><span>Follow along</span></label>
+            <label class="chip"><input type="checkbox" name="interest" value="test"><span>Test on my car</span></label>
+            <label class="chip"><input type="checkbox" name="interest" value="code"><span>Write code</span></label>
+            <label class="chip"><input type="checkbox" name="interest" value="reverse"><span>Dig into firmware</span></label>
+            <label class="chip"><input type="checkbox" name="interest" value="docs"><span>Write docs</span></label>
+          </div>
+        </fieldset>
+
+        <label class="fld">
+          <span class="k">ANYTHING ELSE <i>optional</i></span>
+          <textarea name="note" rows="3" maxlength="1000" placeholder="What would you change about your screen?"></textarea>
+        </label>
+
+        <div class="signup-end">
+          <button class="btn" type="submit">Request access &#8594;</button>
+          <span class="fine">Used only to contact you about OpenMIB.</span>
+        </div>
+      </form>
     </section>
   </div>
 

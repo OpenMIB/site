@@ -4,13 +4,19 @@ The public one-page site for **OpenMIB** — an open-source project to understan
 document and modify Volkswagen Group MIB3 head units.
 
 Plain HTML + CSS, no framework, no build, no JS. Brand follows the OpenMIB
-brand guide. Deployed to GitHub Pages at **openmib.org**.
+brand guide. Served at **openmib.org** from S3 behind CloudFront; a push to
+`main` syncs the site files and invalidates the cache (`.github/workflows/deploy.yml`).
+
+The access-request form posts to `/api/signup`, which CloudFront routes to the
+`openmib-signup` Lambda (`backend/signup.py`). Submissions land in the
+`openmib-signups` DynamoDB table. The Lambda is deployed by hand, not by the workflow.
 
 ```
 index.html   the page
+thanks.html  landing page after the access-request form is submitted
 styles.css   all styles (brand tokens)
 assets/      mark (favicon), apple-touch-icon, avatar (OG)
-CNAME        openmib.org
+backend/     signup Lambda source (not uploaded to the site bucket)
 ```
 
 Local preview: open `index.html`. Checked at 375 / 768 / 1440 px.
