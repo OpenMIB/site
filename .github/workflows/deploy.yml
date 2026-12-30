@@ -24,5 +24,10 @@ jobs:
           aws s3 sync . "s3://${{ vars.SITE_BUCKET }}" --delete
           --exclude "*" --include "*.html" --include "styles.css" --include "assets/*"
           --exclude ".git/*" --exclude ".github/*" --exclude "backend/*"
+      - name: Deploy signup Lambda
+        run: |
+          zip -j -q "$RUNNER_TEMP/signup.zip" backend/signup.py
+          aws lambda update-function-code --function-name openmib-signup --zip-file "fileb://$RUNNER_TEMP/signup.zip" --query LastModified --output text
+          aws lambda wait function-updated --function-name openmib-signup
       - name: Invalidate CloudFront
         run: aws cloudfront create-invalidation --distribution-id "${{ vars.CF_DISTRIBUTION_ID }}" --paths "/*"

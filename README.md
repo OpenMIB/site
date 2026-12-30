@@ -10,8 +10,8 @@ brand guide. Served at **openmib.org** from S3 behind CloudFront; a push to
 The access-request form posts to `/api/signup`, which CloudFront routes to the
 `openmib-signup` Lambda (`backend/signup.py`). Submissions land in the
 `openmib-signups` DynamoDB table and are announced through a Discord webhook
-(set as `DISCORD_WEBHOOK` on the Lambda, never in this repo). The Lambda is
-deployed by hand, not by the workflow.
+(set as `DISCORD_WEBHOOK` on the Lambda, never in this repo). The same workflow
+redeploys the Lambda code on every push to `main`.
 
 ```
 index.html   the page
